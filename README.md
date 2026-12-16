@@ -1,5 +1,9 @@
 # medusa-plugin-einvoice
 
+[Run the free examples](https://attestwire.com/start?via=medusa) · [Get a managed API key](https://attestwire.com/pricing?via=medusa#keyform) · [Compare validator results](https://attestwire.com/validator-benchmark?via=medusa)
+
+Local validation runs offline. This release uses the 1.5 engine. Recheck saved fixtures before deploying, since stricter rules may change previous verdicts.
+
 EN 16931 e-invoicing for Medusa v2. When an order is placed, generate a
 compliant **XRechnung**, **Peppol BIS 3.0** or **Factur-X (CII)** XML document
 from the order, validate it against the business rules *before* storing it, and

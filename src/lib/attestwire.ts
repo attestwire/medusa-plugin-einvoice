@@ -77,6 +77,7 @@ export async function createValidationRecord(
       signal,
       headers: {
         "Content-Type": "application/json",
+        "x-attestwire-integration": "medusa",
         Authorization: `Bearer ${options.apiKey}`,
       },
       body: JSON.stringify(result.input),
