@@ -1,18 +1,12 @@
 # medusa-plugin-einvoice
 
-[Run the free examples](https://attestwire.com/start?via=medusa) · [Get a managed API key](https://attestwire.com/pricing?via=medusa#keyform) · [Compare validator results](https://attestwire.com/validator-benchmark?via=medusa)
+**Catch invoice errors when a customer places a Medusa order.** The plugin creates invoice XML from your order and shows which details need attention before you send it. You can review the result on the order.
 
-Local validation runs offline. This release uses the 1.5 engine. Recheck saved fixtures before deploying, since stricter rules may change previous verdicts.
+Use Medusa v2 with Node.js 20.19 or later in the 20.x series, or 22.12 or later. Generation and validation run on your server for free without an Attestwire account. Leave `attestwireApiKey` unset to keep checks local. Adding a key enables [hosted records](#optional-hosted-layer) by default and sends invoice data to Attestwire.
 
-EN 16931 e-invoicing for Medusa v2. When an order is placed, generate a
-compliant **XRechnung**, **Peppol BIS 3.0** or **Factur-X (CII)** XML document
-from the order, validate it against the business rules *before* storing it, and
-attach the verdict to the order.
+Choose XRechnung, Peppol BIS 3.0 or the XML portion of a Factur-X invoice. The plugin creates no PDF and does not deliver the invoice. Review the buyer’s instructions before sending. Recheck saved examples after updating the engine because the rules can change.
 
-Generation and validation run **locally and for free** via
-[`@attestwire/en16931`](https://www.npmjs.com/package/@attestwire/en16931) — a
-zero-dependency TypeScript implementation of the rules. There is no API to sign
-up for, no per-invoice cost, and no network call in the default configuration.
+[Try free examples](https://attestwire.com/start?via=medusa) · [Compare validator results](https://attestwire.com/validator-benchmark?via=medusa)
 
 ## Quickstart
 
@@ -90,11 +84,7 @@ For a French buyer this plugin emits the **Factur-X CII XML payload**. It does
 underlying library reads that container (`extractFacturX`) and deliberately does
 not write one.
 
-So: if your counterparty wants the XML — which is what portals, access points
-and the Chorus Pro/PPF pipeline consume — you have it. If you need the
-human-readable PDF with the XML embedded, you need a PDF/A-3 step this plugin
-does not provide. Take the XML from `GET /admin/orders/:id/einvoice?format=xml`
-and embed it with a PDF library of your choice.
+Ask the buyer which file they need. To download XML, use `GET /admin/orders/:id/einvoice?format=xml`. If they need a Factur-X PDF, use a separate PDF/A-3 tool to embed the XML and check the finished document.
 
 ## Validation-first
 
@@ -186,8 +176,9 @@ Medusa has nowhere else to keep them.
 
 ## Optional hosted layer
 
-Everything above works with no account. Setting `attestwireApiKey` adds two
-things, neither of which anything depends on:
+Use a hosted record if a buyer or auditor needs a link to the result. Only add a key if you have permission to send mapped invoice data to Attestwire. With a key, the plugin requests a record by default. Anyone with the link can read the record. Each hosted check with a verdict uses one document, even if the invoice fails.
+
+[Get a free API key](https://attestwire.com/pricing?via=medusa#keyform) for 100 documents a month. Store it on your server. Set `createValidationRecords: false` to check for rule updates without uploading invoice data.
 
 ```ts
 options: {
@@ -197,10 +188,7 @@ options: {
 }
 ```
 
-- **Validation Records.** A shareable URL proving the check ran, for a buyer's
-  AP desk or an auditor, stored on the order as `record_url`. The invoice itself
-  never leaves your process — the hosted side keeps a SHA-256 fingerprint and
-  the findings, nothing more.
+- **Validation records.** When the service creates a record, the plugin saves the link on the order as `record_url`. Share it only with the intended reader.
 - **Rule-currency check.** One call to `/v1/versions` at boot. If the pinned
   library trails the current ruleset you get one warning naming the rule ids
   added since. Silence when current.

@@ -1,7 +1,7 @@
 {
   "name": "medusa-plugin-einvoice",
-  "version": "0.3.0",
-  "description": "EN 16931 e-invoicing for Medusa v2 — generate and validate XRechnung, Peppol BIS 3.0 and Factur-X (CII) XML from your orders, locally and for free.",
+  "version": "0.3.1",
+  "description": "Create and check e-invoice XML from Medusa v2 orders. Find missing details before sending. Checks run locally for free. Optional hosted records send invoice data to Attestwire.",
   "author": "Attestwire",
   "license": "MIT",
   "homepage": "https://attestwire.com",
